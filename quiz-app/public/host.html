@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chispa Quiz · Anfitrión</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 1. Crear -->
+  <main id="create" class="wrap narrow">
+    <div class="topbar"><a class="brand" href="/"><div class="logo">⚡</div><span>Chispa Quiz</span></a></div>
+    <form class="card" id="genForm">
+      <h2>Crear un cuestionario con IA</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-tab="topic">✏️ Un tema</button>
+        <button type="button" data-tab="file">📄 Mi temario</button>
+      </div>
+
+      <div data-pane="topic">
+        <label class="field" for="topic">¿Sobre qué quieres jugar?</label>
+        <textarea class="input" id="topic" placeholder="Ej.: El sistema solar para niños de 10 años · Verbos irregulares en inglés · Tema 3 de Historia: la Guerra Civil"></textarea>
+      </div>
+
+      <div data-pane="file" class="hidden">
+        <label class="field">Sube tu temario</label>
+        <div class="drop" id="drop" tabindex="0">
+          <div style="font-size:34px">📚</div>
+          <div id="dropText"><strong>Arrastra aquí el archivo</strong> o pulsa para elegirlo<br /><small>PDF, Word (.docx), TXT/MD o una foto de tus apuntes · máx. 25 MB</small></div>
+        </div>
+        <input type="file" id="file" class="hidden" accept=".pdf,.docx,.txt,.md,.csv,.html,.htm,image/png,image/jpeg,image/webp,image/gif" />
+        <label class="field" for="focus">Indicaciones (opcional)</label>
+        <input class="input" id="focus" placeholder="Ej.: céntrate en las fechas y los personajes" />
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label class="field" for="num">Nº de preguntas</label>
+          <select class="input" id="num">
+            <option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="difficulty">Dificultad</label>
+          <select class="input" id="difficulty">
+            <option value="facil">Fácil</option><option value="media" selected>Media</option><option value="dificil">Difícil</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="time">Tiempo por pregunta</label>
+          <select class="input" id="time">
+            <option value="10">10 s</option><option value="20" selected>20 s</option><option value="30">30 s</option><option value="60">60 s</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="language">Idioma</label>
+          <select class="input" id="language">
+            <option>español</option><option>inglés</option><option>francés</option><option>alemán</option><option>italiano</option><option>portugués</option><option>catalán</option><option>gallego</option><option>euskera</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="genError" class="error hidden"></div>
+      <button class="btn big block" style="margin-top:20px" id="genBtn">✨ Generar preguntas</button>
+      <button type="button" class="btn secondary block" style="margin-top:10px" id="blankBtn">Crear a mano</button>
+    </form>
+
+    <div class="card" style="margin-top:18px" id="savedCard">
+      <h2>Mis cuestionarios</h2>
+      <div class="saved-list" id="savedList"></div>
+      <label class="btn secondary" style="margin-top:12px;font-size:15px;padding:10px 16px">
+        ⬆️ Importar (.json)<input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+      </label>
+    </div>
+  </main>
+
+  <!-- 2. Generando -->
+  <main id="loading" class="wrap narrow hidden" style="text-align:center;padding-top:22vh">
+    <div class="spinner"></div>
+    <h2 id="loadingMsg">Leyendo el temario…</h2>
+    <p style="opacity:.8">Esto suele tardar menos de un minuto.</p>
+  </main>
+
+  <!-- 3. Editor -->
+  <main id="editor" class="wrap narrow hidden">
+    <div class="topbar">
+      <button class="btn ghost" id="backBtn">← Volver</button>
+      <button class="btn big" id="playBtn">▶ Jugar</button>
+    </div>
+    <div class="card">
+      <label class="field" for="title" style="margin-top:0">Título</label>
+      <input class="input" id="title" style="font-size:20px;font-weight:800" />
+      <p class="muted" id="editorHint">Revisa las preguntas: marca la correcta, edita textos o borra las que no te gusten.</p>
+      <div id="qList"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn secondary" id="addQ">＋ Añadir pregunta</button>
+        <button class="btn secondary" id="saveQ">💾 Guardar</button>
+        <button class="btn secondary" id="exportQ">⬇️ Exportar</button>
+      </div>
+      <div id="editError" class="error hidden"></div>
+    </div>
+  </main>
+
+  <!-- 4. Sala de espera -->
+  <main id="lobby" class="wrap lobby hidden">
+    <div class="topbar">
+      <a class="brand" href="/"><div class="logo">⚡</div><span>Chispa Quiz</span></a>
+      <button class="btn ghost" id="endBtn">Cerrar partida</button>
+    </div>
+    <h2 id="lobbyTitle" style="font-size:28px;margin:0 0 18px"></h2>
+    <div class="pinbox">
+      <div>
+        <div class="muted" style="font-weight:800">Entra en <span id="joinUrl"></span> con el PIN</div>
+        <div class="pin" id="pinText"></div>
+      </div>
+      <img id="qr" alt="Código QR para unirse" />
+    </div>
+    <div style="margin-top:26px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+      <div class="stat"><b id="playerCount">0</b>jugadores</div>
+      <button class="btn big" id="startBtn" disabled>¡Empezar!</button>
+    </div>
+    <div class="players" id="players"></div>
+    <p style="opacity:.6;margin-top:18px;font-size:14px">Pulsa sobre un nombre para expulsar a ese jugador.</p>
+  </main>
+
+  <!-- 5. Pregunta / respuesta -->
+  <main id="question" class="wrap hidden">
+    <div class="qstage">
+      <div class="topbar" style="margin:0">
+        <div class="progress" id="qProgress"></div>
+        <button class="btn ghost" id="skipBtn">Saltar ⏭</button>
+        <button class="btn hidden" id="nextBtn">Siguiente ➜</button>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="qmid">
+        <div class="timer" id="timer"><span id="timerNum"></span></div>
+        <div class="explain hidden" id="explain"></div>
+        <div class="stat"><b id="answered">0</b>respuestas</div>
+      </div>
+      <div class="answers" id="hostAnswers"></div>
+    </div>
+  </main>
+
+  <!-- 6. Clasificación -->
+  <main id="leaderboard" class="wrap hidden">
+    <div class="topbar">
+      <h1 style="margin:0">Clasificación</h1>
+      <button class="btn big" id="nextQBtn">Siguiente pregunta ➜</button>
+    </div>
+    <div class="board" id="board"></div>
+  </main>
+
+  <!-- 7. Podio -->
+  <main id="podiumScreen" class="wrap hidden" style="text-align:center">
+    <h1 id="podiumTitle" style="margin:10px 0 0"></h1>
+    <div class="podium" id="podium"></div>
+    <div class="board" id="finalBoard"></div>
+    <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn big" id="replayBtn">🔁 Jugar otra vez</button>
+      <a class="btn big ghost" href="/host.html">Nuevo quiz</a>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

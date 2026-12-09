@@ -49,3 +49,8 @@ Intro → Acceso → Cap.1 Nosotros → Cap.2 Constelación (8 estrellas, inclui
 - ✦ **Estrella secreta** (escena Playa): "Aquí escondí un beso".
 - ⏳ **Contador**: "Y volvería a elegirte cada uno de esos días."
 - 🍃 **Hoja secreta** (Árbol): "Algún día veremos juntos una aurora boreal en Laponia".
+
+---
+
+## ⚡ Chispa Quiz (`quiz-app/`)
+Juego de preguntas en directo que genera los cuestionarios con IA a partir de un tema o de un temario subido. Instrucciones en [`quiz-app/README.md`](quiz-app/README.md).

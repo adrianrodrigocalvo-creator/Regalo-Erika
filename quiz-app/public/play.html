@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#1d1033" />
+  <title>Chispa Quiz · Jugar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Unirse -->
+  <main id="join" class="wrap narrow" style="padding-top:10vh">
+    <a class="brand" href="/" style="justify-content:center;margin-bottom:24px"><div class="logo">⚡</div><span>Chispa Quiz</span></a>
+    <form class="card" id="joinForm">
+      <input class="input" id="pin" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="PIN de la partida" style="font-size:24px;text-align:center;font-weight:800;letter-spacing:4px" />
+      <input class="input" id="name" autocomplete="nickname" maxlength="20" placeholder="Tu nombre" style="font-size:20px;text-align:center;font-weight:800;margin-top:12px" />
+      <div id="joinError" class="error hidden"></div>
+      <button class="btn big block" style="margin-top:14px" id="joinBtn">¡Entrar!</button>
+    </form>
+  </main>
+
+  <div id="game" class="player-screen hidden">
+    <div class="player-top"><span id="meName"></span><span id="meScore">0</span></div>
+
+    <section id="wait" class="player-body center">
+      <div class="big-emoji">🎉</div>
+      <h1 style="margin:0">¡Ya estás dentro!</h1>
+      <p style="font-size:18px;opacity:.85">Mira la pantalla grande. La partida empezará enseguida.</p>
+    </section>
+
+    <section id="answer" class="player-body hidden">
+      <div class="center progress" id="pProgress"></div>
+      <div class="pad" id="pad"></div>
+    </section>
+
+    <section id="sent" class="player-body center hidden">
+      <div class="spinner"></div>
+      <h2>¡Respuesta enviada!</h2>
+      <p style="opacity:.85">¿Habrás acertado?…</p>
+    </section>
+
+    <section id="result" class="player-body center hidden">
+      <div class="big-emoji" id="resEmoji"></div>
+      <h1 id="resTitle" style="margin:0;font-size:40px"></h1>
+      <div><span class="result-points" id="resPoints"></span></div>
+      <p id="resStreak" style="font-size:20px;font-weight:800;margin:0"></p>
+      <p id="resCorrect" style="font-size:16px;opacity:.9;margin:0"></p>
+      <p id="resRank" style="font-size:18px;font-weight:800"></p>
+    </section>
+
+    <section id="final" class="player-body center hidden">
+      <div class="big-emoji" id="finEmoji"></div>
+      <h1 id="finTitle" style="margin:0"></h1>
+      <p id="finScore" style="font-size:20px;font-weight:800"></p>
+      <a class="btn big" href="/play.html">Jugar otra</a>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/play.js"></script>
+</body>
+</html>

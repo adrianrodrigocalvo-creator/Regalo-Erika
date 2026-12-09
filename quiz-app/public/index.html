@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chispa Quiz</title>
+  <meta name="description" content="Crea juegos de preguntas en segundos a partir de un tema o de tus apuntes, y juega en directo con el móvil." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/"><div class="logo">⚡</div><span>Chispa Quiz</span></a>
+
+    <section class="hero">
+      <h1>Tus apuntes, convertidos<br />en un juego en directo</h1>
+      <p>Escribe un tema o sube tu temario (PDF, Word, texto o una foto) y la IA prepara las preguntas. Tus amigos juegan desde el móvil con un PIN.</p>
+    </section>
+
+    <div class="home-cards">
+      <div class="card">
+        <h2>🎤 Crear partida</h2>
+        <p class="muted">Genera un cuestionario y proyéctalo en una pantalla grande.</p>
+        <a class="btn big block" href="/host.html">Crear un quiz</a>
+      </div>
+      <form class="card" id="joinForm">
+        <h2>📱 Unirme a una partida</h2>
+        <p class="muted">Introduce el PIN que aparece en la pantalla.</p>
+        <input class="input" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN de la partida" style="font-size:22px;text-align:center;font-weight:800;letter-spacing:4px" />
+        <button class="btn big block" style="margin-top:12px">Entrar</button>
+      </form>
+    </div>
+
+    <div class="steps">
+      <div><b>1 · Elige el contenido</b>Un tema («La Revolución Francesa») o tu temario subido.</div>
+      <div><b>2 · Revisa las preguntas</b>Edita, borra o añade antes de jugar. Se guardan para otra vez.</div>
+      <div><b>3 · ¡A jugar!</b>Puntos por acertar y por rapidez, rachas y podio final.</div>
+    </div>
+  </main>
+  <script>
+    document.getElementById("joinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("pin").value.replace(/\D/g, "");
+      location.href = "/play.html" + (pin ? "?pin=" + pin : "");
+    });
+  </script>
+</body>
+</html>
